@@ -1,0 +1,37 @@
+{
+    "name": "componenta/database-stdlib",
+    "description": "Typed database row values and bounded cleanup for Cycle Database",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "ext-ctype": "*",
+        "cycle/database": "^2.24.0"
+    },
+    "require-dev": {
+        "ext-pdo_sqlite": "*",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Componenta\\Database\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Componenta\\Database\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit --configuration phpunit.xml.dist",
+        "phpstan": "@php vendor/bin/phpstan analyse src --level=max",
+        "check": [
+            "@phpstan",
+            "@test"
+        ]
+    }
+}
