@@ -1,6 +1,6 @@
 # Componenta Database Stdlib
 
-Typed row values and bounded deletion for PHP 8.4+ and Cycle Database 2.24+.
+Typed row values, row locks and bounded deletion for PHP 8.4+ and Cycle Database 2.24+.
 
 ## Reading a database row
 
@@ -13,6 +13,40 @@ Callers that need range checks or different parsing rules perform them locally.
 Missing columns, nulls and other unsupported values throw
 `UnexpectedValueException`. Both methods accept a literal message format with
 one `%s` for the column name. Keep nullable column handling in the caller.
+
+## Serializing writes by key
+
+Call `RowLock::acquire()` inside the Cycle transaction that performs the
+protected work. The table needs a unique key and an integer `lock_version`
+column. Supply trusted table and column names from the schema.
+
+```php
+use Componenta\Database\RowLock;
+
+$database->transaction(static function () use ($database, $tenant, $job): void {
+    RowLock::acquire(
+        database: $database,
+        table: 'job_locks',
+        key: ['tenant_id' => $tenant, 'job_id' => $job],
+        failureMessage: 'Could not acquire the job lock.',
+        onInsert: ['attempts' => 0],
+    );
+
+    // Read and update the protected state on the same connection.
+});
+```
+
+The key supplies both the conflict target and the update conditions.
+The first acquisition creates the row at version zero. Every acquisition
+increments the version once. Existing rows keep their other values.
+The key must be nonempty and contain string or integer values. Use distinct
+simple column names in `key` and `onInsert` and omit `lock_version` from both.
+
+The caller controls commit and rollback. Without an active write transaction
+the method throws `LogicException` before writing. If the update affects
+anything other than one row, it throws `RuntimeException` with the supplied
+message. Database exceptions propagate. SQLite serializes writes at database
+level.
 
 ## Deleting a batch
 
