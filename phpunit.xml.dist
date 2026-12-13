@@ -9,7 +9,7 @@
          failOnDeprecation="true"
          failOnSkipped="true">
     <testsuites>
-        <testsuite name="componenta-database-stdlib">
+        <testsuite name="componenta-cycle-database">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

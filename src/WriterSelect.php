@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Database;
+namespace Componenta\Cycle\Database;
 
 use Cycle\Database\DatabaseInterface;
 use Cycle\Database\Query\SelectQuery;

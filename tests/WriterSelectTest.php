@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Database\Tests;
+namespace Componenta\Cycle\Database\Tests;
 
-use Componenta\Database\WriterSelect;
+use Componenta\Cycle\Database\WriterSelect;
 use Cycle\Database\Config\DatabaseConfig;
 use Cycle\Database\Config\SQLiteDriverConfig;
 use Cycle\Database\Database;

@@ -1,6 +1,6 @@
 {
-    "name": "componenta/database-stdlib",
-    "description": "Typed database row values and bounded cleanup for Cycle Database",
+    "name": "componenta/cycle-database",
+    "description": "Typed row values, writer queries, row locks and batch deletion for Cycle Database",
     "type": "library",
     "license": "MIT",
     "require": {
@@ -15,12 +15,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Componenta\\Database\\": "src/"
+            "Componenta\\Cycle\\Database\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Componenta\\Database\\Tests\\": "tests/"
+            "Componenta\\Cycle\\Database\\Tests\\": "tests/"
         }
     },
     "config": {

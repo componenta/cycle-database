@@ -1,4 +1,4 @@
-# Componenta Database Stdlib
+# Componenta Cycle Database
 
 Typed row values, row locks and bounded deletion for PHP 8.4+ and Cycle Database 2.24+.
 
@@ -21,7 +21,7 @@ protected work. The table needs a unique key and an integer `lock_version`
 column. Supply trusted table and column names from the schema.
 
 ```php
-use Componenta\Database\RowLock;
+use Componenta\Cycle\Database\RowLock;
 
 $database->transaction(static function () use ($database, $tenant, $job): void {
     RowLock::acquire(
@@ -51,7 +51,7 @@ level.
 ## Deleting a batch
 
 ```php
-use Componenta\Database\BatchDelete;
+use Componenta\Cycle\Database\BatchDelete;
 use Cycle\Database\Query\DeleteQuery;
 use Cycle\Database\Query\SelectQuery;
 

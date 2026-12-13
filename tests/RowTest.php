@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Database\Tests;
+namespace Componenta\Cycle\Database\Tests;
 
-use Componenta\Database\Row;
+use Componenta\Cycle\Database\Row;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

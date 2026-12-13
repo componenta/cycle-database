@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Database\Tests;
+namespace Componenta\Cycle\Database\Tests;
 
-use Componenta\Database\RowLock;
+use Componenta\Cycle\Database\RowLock;
 use Cycle\Database\Config\DatabaseConfig;
 use Cycle\Database\Config\SQLiteDriverConfig;
 use Cycle\Database\Database;

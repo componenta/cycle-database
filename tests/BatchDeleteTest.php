@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Componenta\Database\Tests;
+namespace Componenta\Cycle\Database\Tests;
 
-use Componenta\Database\BatchDelete;
+use Componenta\Cycle\Database\BatchDelete;
 use Cycle\Database\Config\DatabaseConfig;
 use Cycle\Database\Config\SQLiteDriverConfig;
 use Cycle\Database\Database;
