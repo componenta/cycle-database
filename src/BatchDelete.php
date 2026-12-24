@@ -35,10 +35,8 @@ final class BatchDelete
             throw new \InvalidArgumentException('Batch deletion limit must be positive.');
         }
 
-        $writer = $database->getDriver(DatabaseInterface::WRITE);
-        $query = $database->select($column)
-            ->withDriver($writer, $database->getPrefix())
-            ->from($table);
+        $query = WriterSelect::create($database, $column)->from($table);
+        $writer = $query->getDriver();
         $select($query);
 
         $rows = $query->limit($limit)->run()->fetchAll();
