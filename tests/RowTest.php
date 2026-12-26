@@ -56,9 +56,12 @@ final class RowTest extends TestCase
     public function testIntegerAcceptsNativeIntegersAndUnsignedDecimalText(): void
     {
         self::assertSame(-1, Row::intValue(['id' => -1], 'id'));
+        self::assertSame(PHP_INT_MIN, Row::intValue(['id' => PHP_INT_MIN], 'id'));
+        self::assertSame(PHP_INT_MAX, Row::intValue(['id' => PHP_INT_MAX], 'id'));
         self::assertSame(0, Row::intValue(['id' => '00'], 'id'));
         self::assertSame(23, Row::intValue(['id' => '0023'], 'id'));
         self::assertSame(PHP_INT_MAX, Row::intValue(['id' => (string) PHP_INT_MAX], 'id'));
+        self::assertSame(PHP_INT_MAX, Row::intValue(['id' => PHP_INT_MAX . '0'], 'id'));
     }
 
     /** @return iterable<string, array{array<string, mixed>}> */
